@@ -7,7 +7,10 @@ from typing import Optional
 from langchain_core.tools import tool
 from pydantic import BaseModel, Field
 
-from jira_client import JiraApiError, JiraClient, JiraConfigError
+try:
+    from .jira_client import JiraApiError, JiraClient, JiraConfigError
+except ImportError:  # pragma: no cover - fallback for script-style execution
+    from jira_client import JiraApiError, JiraClient, JiraConfigError
 
 
 class TicketInput(BaseModel):

@@ -10,7 +10,10 @@ import sys
 
 from dotenv import load_dotenv
 
-from agent import run_agent_from_json_string
+try:
+    from .agent import run_agent_from_json_string
+except ImportError:  # pragma: no cover - fallback for script-style execution
+    from agent import run_agent_from_json_string
 
 
 def main(argv: list[str]) -> int:

@@ -11,7 +11,10 @@ import json
 import os
 from typing import Any, Optional
 
-from tools import create_jira_ticket
+try:
+    from .tools import create_jira_ticket
+except ImportError:  # pragma: no cover - fallback for script-style execution
+    from tools import create_jira_ticket
 
 
 def _build_llm():
@@ -57,9 +60,13 @@ def build_agent():
     if llm is None:
         return None
 
-    from langgraph.prebuilt import create_react_agent
+    from langchain.agents import create_agent
 
-    return create_react_agent(llm, tools=[create_jira_ticket], prompt=SYSTEM_PROMPT) # langgraph
+    return create_agent(
+        llm,
+        tools=[create_jira_ticket],
+        system_prompt=SYSTEM_PROMPT,
+    )
 
 
 def _normalize_payload(payload: dict[str, Any]) -> dict[str, Any]:
